@@ -20,20 +20,59 @@ Este laboratório tem a finalidade de servir como minhas máquinas virtuais para
 
 ## 🛠️ Passo a passo
 
-1. Primeiro passo\
-   comando usado
-2. Segundo passo
-3. ...
+**1. Criar a Rede NAT no VirtualBox (no host)**
+Configuração feita pela interface gráfica; abaixo, os comandos equivalentes
+```bash
+VBoxManage natnetwork add --netname LabNAT --network "10.0.10.0/24" --enable --dhcp on
+```
+
+**2. Conectar as duas VMs na rede (com as VMs desligadas)**
+Configuração feita pela interface gráfica; abaixo, os comandos equivalentes
+
+```bash
+VBoxManage modifyvm "Ubuntu" --nic1 natnetwork --nat-network1 LabNAT
+VBoxManage modifyvm "Windows" --nic1 natnetwork --nat-network1 LabNAT
+```
+
+**3. Conferir o IP de cada VM**
+```bash
+ip a        # Ubuntu
+ipconfig    # Windows
+```
+
+**4. Liberar o ping no firewall do Windows (PowerShell como administrador)**
+Configuração feita pela interface gráfica; abaixo, os comandos equivalentes:
+```powershell
+New-NetFirewallRule -DisplayName "Permitir Ping" -Protocol ICMPv4 -IcmpType 8 -Direction Inbound -Action Allow
+```
+
+**5. Testar a comunicação entre as VMs**
+```bash
+ping -c 4 10.0.10.5    # no Ubuntu
+ping 10.0.10.3         # no Windows
+```
+
+**6. Testar internet e DNS**
+```bash
+ping 8.8.8.8       # internet (no Ubuntu, Ctrl+C para parar)
+ping google.com    # DNS
+```
+
+**7. Criar o snapshot de cada VM (no host)**
+```bash
+VBoxManage snapshot "Ubuntu" take "instalacao-limpa"
+VBoxManage snapshot "Windows" take "instalacao-limpa"
+```
 
 ## 📸 Evidências
 
-!\[VM Windows\](img/file-6169e85d8ffa891879a39df629520b6b.png)
+![VM Windows](img/file-6169e85d8ffa891879a39df629520b6b.png)
 
-!\[VM Ubuntu\](img/file-416193b94f184d8d70752b1189a8e4a0.png)
+![VM Ubuntu](img/file-416193b94f184d8d70752b1189a8e4a0.png)
 
-!\[Ping do Windows para o Ubuntu\](img/file-c0b8d2ed20f640b41f6d29980e0db201.png)
+![Ping do Windows para o Ubuntu](img/file-c0b8d2ed20f640b41f6d29980e0db201.png)
 
-!\[VMs Funcionando\](img/file-c1c68b32bdc40a73181308cb68a5c49e.png)
+![VMs Funcionando](img/file-c1c68b32bdc40a73181308cb68a5c49e.png)
 
 ## 🧩 Problemas que tive e como resolvi
 
@@ -49,6 +88,7 @@ Este laboratório tem a finalidade de servir como minhas máquinas virtuais para
 
 - Aprendi o passo a passo para instalar o VirtualBox e também o passo a passo para subir e configurar as máquinas virtuais necessárias para o laboratório.
 - Configurar uma rede NAT para que ambas as VM converse entre si
+- Testar Comunicação entre as VMs/ Internet e DNS
 
 ## 🔗 Referências
 
