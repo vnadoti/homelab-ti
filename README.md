@@ -69,7 +69,7 @@ Legenda: ✅ concluído · 🔄 em andamento · ⏳ a fazer
 
 ## Como cada lab é documentado
 
-Todo lab segue o [modelo](_modelo-lab/README.md): objetivo, ambiente, passo a passo, evidências, problemas e soluções, e o que aprendi.
+Todo lab segue o padrão: objetivo, ambiente, passo a passo, evidências, problemas e soluções, e o que aprendi.
 
 ---
 
