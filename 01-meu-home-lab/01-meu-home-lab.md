@@ -73,13 +73,10 @@ VBoxManage snapshot "Windows" take "instalacao-limpa"
 
 ## 📸 Evidências
 
-VM Windows
-
-VM Ubuntu
-
-Ping do Windows para o Ubuntu
-
-VMs Funcionando
+![VM Windows](img/file-6169e85d8ffa891879a39df629520b6b.png)
+![VM Ubuntu](img/file-416193b94f184d8d70752b1189a8e4a0.png)
+![Ping do Windows para o Ubuntu](img/file-c0b8d2ed20f640b41f6d29980e0db201.png)
+![VMs Funcionando](img/file-c1c68b32bdc40a73181308cb68a5c49e.png)
 
 ## 🧩 Problemas que tive e como resolvi
 
